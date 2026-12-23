@@ -14,6 +14,10 @@ concurrency:
 
 jobs:
   build-and-release:
+    # It signs the app, and this repo has no signing certificate yet: every run since October failed on that. Once the secrets named below
+    # are there, set the repository variable DEVELOPER_ID_READY to true.
+    if: vars.DEVELOPER_ID_READY == 'true'
+    timeout-minutes: 60
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
