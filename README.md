@@ -27,6 +27,23 @@ with Apple's on-device recognizer as backup. It is how we talk to our agents all
 It is built on [FreeFlow](https://github.com/zachlatta/freeflow) by Zach Latta (MIT), with the talk-back idea from
 [voicemode](https://github.com/mbailey/voicemode) (MIT). More on [the website](https://www.sisolabs.space/voice/).
 
+<!-- siso-bigger:start siso-voice. Written by bigger.py from bigger.json in SISO's platform repo. Edit it there, not here. -->
+## The bigger picture
+
+<a href="https://www.sisolabs.space/ecosystem/zoom/#siso-voice"><picture><source media="(max-width: 600px)" srcset="https://www.sisolabs.space/ecosystem/zoom/siso-voice-phone.svg"><img src="https://www.sisolabs.space/ecosystem/zoom/siso-voice.svg" width="820" alt="A slow zoom out from Voice, to the part of SISO it belongs to, to all seven parts, to every kind of business."></picture></a>
+
+Agents are going to run a lot of the world's businesses. They'll need software that's right, tools they can trust, and somewhere to look things up. We build those parts, in the open where we can, and each one makes the others better. The aim: any business says how it works, and gets a system of its own.
+
+| | Voice |
+|---|---|
+| **Where it fits** | One of seven tools in Agent Kit, which makes the agents good. |
+| **Today** | Hold a key on your Mac and talk. Your words are typed wherever your cursor is. |
+| **At 100 times the size** | Any language, on any device, straight to the agent that can do the job. |
+| **The impossible job** | You say what your business needs, and it gets done. No software to learn. |
+
+The last two rows are where we're heading, not what it does yet. [See how all the parts fit together](https://www.sisolabs.space/ecosystem/).
+<!-- siso-bigger:end -->
+
 ## Install
 
 You need macOS 13 or later, the Xcode command line tools (`xcode-select --install`) and a free Groq API key from
