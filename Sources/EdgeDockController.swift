@@ -25,7 +25,7 @@ enum DockTab: Int {
 // (SidebarDrawerManager) were removed.
 //
 // Controlled by UserDefaults "edge_dock_enabled" (default true).
-// Internal URL: UserDefaults "edge_dock_internal_url" (default = lifelock mac-mini).
+// Internal URL: UserDefaults "edge_dock_internal_url" (default = localhost).
 //
 // All NSPanel work is on the main thread (@MainActor on the class).
 //
@@ -47,7 +47,7 @@ final class EdgeDockController: NSObject {
         static let panelWidth:    CGFloat = 480
         static let panelHeight:   CGFloat = 640
         static let chromeHeight:  CGFloat = 40
-        static let defaultInternalURL = "https://shaans-mac-mini.tail100d11.ts.net/admin/lifelock/daily?section=plan&subtab=morning"
+        static let defaultInternalURL = "http://127.0.0.1"
         static let defaultsKeyEnabled     = "edge_dock_enabled"
         static let defaultsKeyInternalURL = "edge_dock_internal_url"
         static let autosavePanel = "EdgeDockPanel"
@@ -288,7 +288,8 @@ final class EdgeDockController: NSObject {
         switch tab {
         case .internalWeb:
             if let wv = internalWebView { return wv }
-            let rawURL = UserDefaults.standard.string(forKey: K.defaultsKeyInternalURL) ?? K.defaultInternalURL
+            let saved = UserDefaults.standard.string(forKey: K.defaultsKeyInternalURL)?.trimmingCharacters(in: .whitespacesAndNewlines)
+            let rawURL = (saved?.isEmpty == false) ? saved! : K.defaultInternalURL
             let url = URL(string: rawURL) ?? URL(string: K.defaultInternalURL)!
             let wv = WKWebView(frame: NSRect(x: 0, y: 0, width: K.panelWidth, height: K.panelHeight - K.chromeHeight))
             wv.load(URLRequest(url: url))
