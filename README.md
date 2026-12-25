@@ -21,6 +21,7 @@
 </p>
 
 <!-- /siso-os:header -->
+
 Hold a key, talk, and your words are typed wherever your cursor is. SISO Voice is fast dictation for macOS on Groq Whisper,
 with Apple's on-device recognizer as backup. It is how we talk to our agents all day.
 
@@ -36,7 +37,7 @@ Agents are going to run a lot of the world's businesses. They'll need software t
 
 | | Voice |
 |---|---|
-| **Where it fits** | One of seven tools in Agent Kit, which makes the agents good. |
+| **Where it fits** | One of eight tools in Agent Kit, which makes the agents good. |
 | **Today** | Hold a key on your Mac and talk. Your words are typed wherever your cursor is. |
 | **At 100 times the size** | Any language, on any device, straight to the agent that can do the job. |
 | **The impossible job** | You say what your business needs, and it gets done. No software to learn. |
