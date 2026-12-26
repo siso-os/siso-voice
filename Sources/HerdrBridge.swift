@@ -13,7 +13,7 @@ import Foundation
 enum HerdrBridge {
 
     static let herdrPath = "\(NSHomeDirectory())/.local/bin/herdr"
-    static let jarvisWorkspaceId = "w6536f558caca12"
+    static let jarvisWorkspaceId = ProcessInfo.processInfo.environment["SISO_JARVIS_WORKSPACE_ID"] ?? ""
     static let jarvisHomeMarker = ".agents/jarvis"
     static let jarvisWorkspaceLabel = "JARVIS"
     static let jarvisOpusPaneLabel = "JARVIS-OPUS"
@@ -27,7 +27,7 @@ enum HerdrBridge {
             switch self {
             case .bridgeDisabled: return "SISO Voice -> JARVIS bridge is disabled"
             case .herdrMissing: return "herdr binary not found at \(herdrPath)"
-            case .jarvisPaneNotFound: return "No live JARVIS Opus pane (label '\(jarvisOpusPaneLabel)' in workspace '\(jarvisWorkspaceId)')"
+            case .jarvisPaneNotFound: return "No live JARVIS Opus pane (label '\(jarvisOpusPaneLabel)' in workspace '\(jarvisWorkspaceId.isEmpty ? jarvisWorkspaceLabel : jarvisWorkspaceId)')"
             case .commandFailed(let m): return "herdr command failed: \(m)"
             }
         }
@@ -76,7 +76,7 @@ enum HerdrBridge {
         for pane in panes {
             let label = (pane["label"] as? String) ?? ""
             let wsid = (pane["workspace_id"] as? String) ?? ""
-            if wsid == jarvisWorkspaceId, label == jarvisOpusPaneLabel,
+            if !jarvisWorkspaceId.isEmpty, wsid == jarvisWorkspaceId, label == jarvisOpusPaneLabel,
                let target = opusPaneTarget(from: pane) {
                 return target
             }
