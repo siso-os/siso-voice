@@ -19,8 +19,8 @@ final class VoiceHUDManager: NSObject, RecordingOverlaySurface {
     private static let snapDistance: CGFloat = 28
     private static let dockKey = "voice_hud_dock_v1"
     private static let screenKey = "voice_hud_screen_id_v1"
-    private static let normalizedXKey = "voice_hud_normalized_x_v1"
-    private static let normalizedYKey = "voice_hud_normalized_y_v1"
+    private static let normalizedXKey = "voice_hud_normalized_x_v1" // a setting's name, not a key: gitleaks:allow
+    private static let normalizedYKey = "voice_hud_normalized_y_v1" // a setting's name, not a key: gitleaks:allow
     private var dockMode = VoiceHUDDock(rawValue: UserDefaults.standard.string(forKey: "voice_hud_dock_v1") ?? "") ?? .topCenter
     private var sessionActive = false
     private var recordingPaused = false
